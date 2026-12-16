@@ -1,5 +1,7 @@
 # healthgate
 
+[English](README.md) · [Українська](README.uk.md)
+
 > High-speed synthetic network, HTTP status, TCP reachability, and DNS resolution probe with **Prometheus exporter** written in **Go**.
 
 [![Go](https://img.shields.io/badge/Go-1.22-00ADD8?style=flat-square&logo=go)](https://golang.org)
