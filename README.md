@@ -2,37 +2,56 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> High-speed synthetic network, HTTP status, TCP reachability, and DNS resolution probe with **Prometheus exporter** written in **Go**.
+[![CI](https://github.com/txltedxgod/healthgate/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/healthgate/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
-[![Go](https://img.shields.io/badge/Go-1.22-00ADD8?style=flat-square&logo=go)](https://golang.org)
-[![Prometheus](https://img.shields.io/badge/Metrics-Prometheus-E6522C?style=flat-square&logo=prometheus)](https://prometheus.io)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+- **HTTP/S Probing:** Measures status codes and roundtrip latency without following arbitrary redirects.
 
-`#network-monitoring` `#synthetic-probe` `#prometheus-exporter` `#dns-probe` `#tcp-probe` `#http-probe` `#devops` `#golang`
+## Highlights
+
+- **Focused Go codebase** — structured around `Dockerfile`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
-## Features
+## Architecture
 
-- **HTTP/S Probing:** Measures status codes and roundtrip latency without following arbitrary redirects.
-- **TCP Port Testing:** Verifies raw TCP socket connectivity (databases, caches, custom daemons).
-- **DNS Resolution Latency:** Measures lookup durations across specific custom nameservers (e.g. 8.8.8.8, 1.1.1.1).
-- **Prometheus Metrics:** Native histogram and gauge exports on `/metrics`.
-
-## Quick Start
-
-```bash
-# Copy sample configuration
-cp config.example.yaml config.yaml
-
-# Run probe
-go run main.go -config=config.yaml -listen=:9115
+```mermaid
+flowchart LR
+    IN[Client / Targets] --> CORE[Core Go Packages]
+    CORE --> OUT[Metrics / Output]
 ```
 
-## Docker
+## Project layout
+
+```text
+Dockerfile
+config.example.yaml
+go.mod
+go.sum
+main.go
+pkg/ (metrics, probe)
+```
+
+## Quick start
+
+```bash
+go build ./...
+```
+
+### Docker
 
 ```bash
 docker build -t healthgate .
-docker run -d -p 9115:9115 -v $(pwd)/config.yaml:/etc/healthgate/config.yaml healthgate
 ```
+
+## Testing
+
+```bash
+go vet ./...
+go test -v -race ./...
+```
+
+## License
+
+[MIT](LICENSE)
